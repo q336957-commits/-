@@ -1,0 +1,1052 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="حاسبة مشروعي" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Cpath d='M24 72V28M24 72h52M34 56l14-14 10 10 18-20' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Cpath d='M24 72V28M24 72h52M34 56l14-14 10 10 18-20' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <title>حاسبة مشروعي</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 50%, #d1fae5 100%);
+      --card-bg: #ffffff;
+      --section-bg: #f8fafc;
+      --input-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --header-gradient: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      --tag-bg: #eef2ff;
+      --tag-text: #4338ca;
+      --tag-border: #c7d2fe;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --success-text: #065f46;
+      --loss-bg: #fef2f2;
+      --loss-border: #fca5a5;
+      --loss-text: #991b1b;
+      --kpi-bg: rgba(255, 255, 255, 0.85);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+    }
+
+    [data-theme="dark"] {
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #064e3b 100%);
+      --card-bg: #1e293b;
+      --section-bg: #0f172a;
+      --input-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --header-gradient: linear-gradient(135deg, #4338ca, #0284c7);
+      --tag-bg: #312e81;
+      --tag-text: #e0e7ff;
+      --tag-border: #4338ca;
+      --success-bg: #064e3b;
+      --success-border: #10b981;
+      --success-text: #d1fae5;
+      --loss-bg: #7f1d1d;
+      --loss-border: #ef4444;
+      --loss-text: #fee2e2;
+      --kpi-bg: rgba(15, 23, 42, 0.65);
+      --shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="emerald"] {
+      --bg-gradient: linear-gradient(135deg, #ecfdf5 0%, #fefce8 100%);
+      --card-bg: #ffffff;
+      --section-bg: #f0fdf4;
+      --input-bg: #ffffff;
+      --text-main: #064e3b;
+      --text-muted: #3f6212;
+      --border: #bbf7d0;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --header-gradient: linear-gradient(135deg, #059669, #0d9488);
+      --tag-bg: #d1fae5;
+      --tag-text: #065f46;
+      --tag-border: #6ee7b7;
+      --success-bg: #ecfdf5;
+      --success-border: #34d399;
+      --success-text: #064e3b;
+      --loss-bg: #fef2f2;
+      --loss-border: #fca5a5;
+      --loss-text: #991b1b;
+      --kpi-bg: rgba(255, 255, 255, 0.9);
+      --shadow: 0 12px 32px rgba(6, 78, 59, 0.12);
+    }
+
+    * {
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 520px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .app-header {
+      background: var(--header-gradient);
+      color: #ffffff;
+      padding: 22px 24px 18px;
+      text-align: center;
+    }
+
+    .header-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .app-header h2 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .app-header p {
+      margin: 6px 0 14px;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .theme-btn {
+      background: transparent;
+      color: #ffffff;
+      padding: 5px 12px;
+      font-size: 12px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .theme-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .card-body {
+      padding: 20px 22px 24px;
+    }
+
+    .section-box {
+      background: var(--section-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 5px;
+      color: var(--text-main);
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      box-sizing: border-box;
+      background-color: var(--input-bg);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    .row input {
+      flex: 1;
+    }
+
+    .cost-item-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    .cost-item-row .item-name {
+      flex: 2;
+    }
+
+    .cost-item-row .item-amount {
+      flex: 1.2;
+    }
+
+    button {
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .small-btn {
+      width: auto;
+      padding: 10px 16px;
+      background-color: var(--primary);
+      font-size: 13.5px;
+    }
+
+    .small-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag-btn {
+      background-color: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid var(--tag-border);
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: 999px;
+    }
+
+    .tag-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(0.95);
+    }
+
+    .remove-btn {
+      background-color: #ef4444;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .remove-btn:hover {
+      background-color: #dc2626;
+    }
+
+    .subtotal-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      background-color: var(--card-bg);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .main-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--header-gradient);
+      font-size: 16px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+    }
+
+    .main-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .save-btn {
+      flex: 1;
+      padding: 10px;
+      background-color: #059669;
+      font-size: 13.5px;
+    }
+
+    .save-btn:hover {
+      background-color: #047857;
+    }
+
+    .print-btn {
+      flex: 1;
+      padding: 10px;
+      background-color: #475569;
+      font-size: 13.5px;
+    }
+
+    .print-btn:hover {
+      background-color: #334155;
+    }
+
+    .export-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #0284c7;
+      font-size: 13.5px;
+    }
+
+    .export-btn:hover {
+      background-color: #0369a1;
+    }
+
+    .result {
+      margin-top: 16px;
+      margin-bottom: 16px;
+      padding: 16px;
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: 14px;
+      color: var(--success-text);
+      display: none;
+    }
+
+    .result.loss {
+      background-color: var(--loss-bg);
+      border-color: var(--loss-border);
+      color: var(--loss-text);
+    }
+
+    .status-badge {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+      background-color: var(--kpi-bg);
+      text-align: center;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-box {
+      background: var(--kpi-bg);
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--text-main);
+    }
+
+    .chart-card {
+      background: var(--kpi-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .donut-chart {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .donut-hole {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      color: var(--text-main);
+      font-weight: bold;
+      text-align: center;
+      padding: 4px;
+      box-sizing: border-box;
+    }
+
+    .chart-legend {
+      flex: 1;
+      min-width: 170px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .result p {
+      margin: 6px 0;
+      font-size: 14px;
+    }
+
+    .post-sale {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--success-border);
+    }
+
+    .result.loss .post-sale {
+      border-top-color: var(--loss-border);
+    }
+
+    .history-summary {
+      margin-top: 8px;
+      padding: 9px 12px;
+      background-color: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--tag-text);
+      display: none;
+    }
+
+    .history-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-msg {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      text-align: center;
+      margin: 8px 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        max-width: 100%;
+        border: none;
+      }
+      .app-header {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-bottom: 2px solid #000000;
+      }
+      button,
+      .quick-tags,
+      .theme-switcher,
+      .header-icon,
+      .no-print {
+        display: none !important;
+      }
+      input, select {
+        border: none;
+        border-bottom: 1px solid #cbd5e1;
+        border-radius: 0;
+        padding: 4px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="app-header">
+      <div class="header-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18"/>
+          <path d="M18 9l-5 5-4-4-3 3"/>
+        </svg>
+      </div>
+      <h2>حاسبة تكاليف وأرباح المشروع</h2>
+      <p>احسب سعرك بدقة، ووزّع مبيعاتك بذكاء</p>
+      <div class="theme-switcher no-print">
+        <button type="button" class="theme-btn active" onclick="setTheme('light', this)">عصري</button>
+        <button type="button" class="theme-btn" onclick="setTheme('emerald', this)">تجاري أخضر</button>
+        <button type="button" class="theme-btn" onclick="setTheme('dark', this)">داكن فاخر</button>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="section-box no-print">
+        <h3>
+          <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h4.5a1.5 1.5 0 0 1 0 3H9h5a1.5 1.5 0 0 1 0 3H9"/></svg>
+          العملة المستخدمة
+        </h3>
+        <select id="currencySelect" onchange="onCurrencyChange()">
+          <option value="ر.س">ريال سعودي (ر.س)</option>
+          <option value="ر.ي">ريال يمني (ر.ي)</option>
+          <option value="$">دولار أمريكي ($)</option>
+          <option value="د.إ">درهم إماراتي (د.إ)</option>
+          <option value="ج.م">جنيه مصري (ج.م)</option>
+        </select>
+
+        <div class="row">
+          <input type="text" id="newCurrencyInput" placeholder="أضف عملة جديدة (مثال: ر.ع)" />
+          <button type="button" class="small-btn" onclick="addCustomCurrency()">إضافة</button>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h3>
+          <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          1. تفاصيل تكلفة البضاعة / الدفعة
+        </h3>
+        <div id="goodsItemsContainer"></div>
+        <div class="quick-tags">
+          <button type="button" class="tag-btn" onclick="addCostRow('goodsItemsContainer', 'شراء البضاعة', '')">+ بضاعة</button>
+          <button type="button" class="tag-btn" onclick="addCostRow('goodsItemsContainer', 'شحن وتوصيل', '')">+ شحن</button>
+          <button type="button" class="tag-btn" onclick="addCostRow('goodsItemsContainer', 'تغليف وعلب', '')">+ تغليف</button>
+          <button type="button" class="tag-btn" onclick="addCostRow('goodsItemsContainer', 'مواد خام', '')">+ خامات</button>
+          <button type="button" class="tag-btn" onclick="addCostRow('goodsItemsContainer', '', '')">+ بند آخر</button>
+        </div>
+        <div class="subtotal-box">
+          <span>مجموع تكلفة البضاعة:</span>
+          <strong><span id="goodsSubtotal">0.00</span> <span class="curr">ر.س</span></strong>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h3>
+          <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          2. التكاليف الشهرية والتشغيلية
+        </h3>
+        <div id="monthlyItemsContainer"></div>
+        <div class="quick-tags">
+          <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', 'كهرباء', '')">+ كهرباء</button>
+          <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', 'غاز', '')">+ غاز</button>
+          <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', 'إيجار', '')">+ إيجار</button>
+          <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', 'ماء', '')">+ ماء</button>
+          <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', 'إنترنت / تسويق', '')">+ تسويق/نت</button>
+          <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', '', '')">+ بند آخر</button>
+        </div>
+        <div class="subtotal-box">
+          <span>مجموع التكاليف الشهرية:</span>
+          <strong><span id="monthlySubtotal">0.00</span> <span class="curr">ر.س</span></strong>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h3>
+          <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+          3. التسعير وإدارة المبيعات
+        </h3>
+        <label for="projectName">اسم المنتج أو المشروع (اختياري للحفظ):</label>
+        <input type="text" id="projectName" placeholder="مثال: مخبوزات منزلية / دفعة عطور" />
+
+        <label for="qty">عدد القطع:</label>
+        <input type="number" id="qty" placeholder="مثال: 20" min="1" value="1" />
+
+        <label for="margin">نسبة الربح المطلوبة (%):</label>
+        <input type="number" id="margin" placeholder="مثال: 20" min="0" />
+
+        <label for="manualPrice">سعر بيع يدوي للقطعة - اختياري (<span class="curr">ر.س</span>):</label>
+        <input type="number" id="manualPrice" placeholder="اتركه فارغًا لاستخدام السعر المقترح" min="0" />
+
+        <label for="savePercent">نسبة الادخار لتنمية البضاعة من الربح (%):</label>
+        <input type="number" id="savePercent" placeholder="مثال: 20" min="0" max="100" value="20" />
+      </div>
+
+      <button class="main-btn" onclick="calculate()">احسب السعر وتوزيع المبيعات</button>
+
+      <div class="result" id="resultBox">
+        <div class="status-badge" id="statusMessage"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">سعر البيع المعتمد للقطعة</div>
+            <div class="kpi-value"><span id="activePriceOut">0</span> <span class="curr">ر.س</span></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">الصافي النهائي لك</div>
+            <div class="kpi-value"><span id="netProfitOut">0</span> <span class="curr">ر.س</span></div>
+          </div>
+        </div>
+
+        <div class="chart-card" id="chartCard">
+          <div class="donut-chart" id="donutChart">
+            <div class="donut-hole">
+              <span>المبيعات</span>
+              <span id="chartTotalLabel">0</span>
+            </div>
+          </div>
+          <div class="chart-legend" id="chartLegend"></div>
+        </div>
+
+        <p>إجمالي التكاليف (بضاعة + شهرية): <strong id="totalCostOut">0</strong> <span class="curr">ر.س</span></p>
+        <p>تكلفة القطعة الواحدة: <strong id="unitCostOut">0</strong> <span class="curr">ر.س</span></p>
+        <p>السعر المقترح حسب النسبة: <strong id="suggestedPriceOut">0</strong> <span class="curr">ر.س</span></p>
+        <p>إجمالي المبيعات المتوقع: <strong id="totalRevenueOut">0</strong> <span class="curr">ر.س</span></p>
+
+        <div class="post-sale">
+          <p><strong>توزيع المبلغ بعد البيع:</strong></p>
+          <p>المبلغ المدّخر للبضاعة: <strong id="saveGoodsOut">0</strong> <span class="curr">ر.س</span></p>
+          <p>مخصص التكلفة الشهرية: <strong id="monthlyReserveOut">0</strong> <span class="curr">ر.س</span></p>
+          <p>المبلغ الصافي لك (بعد خصم البضاعة والمصاريف): <strong id="netProfitDetailOut">0</strong> <span class="curr">ر.س</span></p>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="save-btn" onclick="saveToHistory()">حفظ في السجل</button>
+          <button type="button" class="print-btn" onclick="printReport()">طباعة / حفظ PDF</button>
+        </div>
+      </div>
+
+      <div class="section-box" style="margin-top: 16px; margin-bottom: 0;">
+        <h3>
+          <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          4. سجل الحسابات المحفوظة
+        </h3>
+        <div id="historySummary" class="history-summary"></div>
+        <div id="historyList" class="history-list">
+          <p class="empty-msg">لا توجد حسابات محفوظة بعد.</p>
+        </div>
+        <button type="button" id="exportBtn" class="export-btn" onclick="exportHistoryCSV()" style="display: none;">
+          تصدير السجل إلى Excel / CSV
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let lastCalculation = null;
+
+    function setTheme(themeName, btnElement) {
+      if (themeName === "light") {
+        document.documentElement.removeAttribute("data-theme");
+      } else {
+        document.documentElement.setAttribute("data-theme", themeName);
+      }
+
+      document.querySelectorAll(".theme-btn").forEach(function (btn) {
+        btn.classList.remove("active");
+      });
+      if (btnElement) {
+        btnElement.classList.add("active");
+      }
+
+      localStorage.setItem("selectedTheme", themeName);
+    }
+
+    function addCostRow(containerId, defaultName, defaultAmount) {
+      const container = document.getElementById(containerId);
+      const row = document.createElement("div");
+      row.className = "cost-item-row";
+
+      row.innerHTML =
+        '<input type="text" class="item-name" placeholder="اسم البند (مثال: غاز، شحن...)" value="' + defaultName + '" />' +
+        '<input type="number" class="item-amount" placeholder="المبلغ" min="0" value="' + defaultAmount + '" oninput="updateSubtotals()" />' +
+        '<button type="button" class="remove-btn" onclick="removeCostRow(this)">حذف</button>';
+
+      container.appendChild(row);
+      updateSubtotals();
+    }
+
+    function removeCostRow(btn) {
+      btn.parentElement.remove();
+      updateSubtotals();
+    }
+
+    function sumContainer(containerId) {
+      const amounts = document.querySelectorAll("#" + containerId + " .item-amount");
+      let total = 0;
+      amounts.forEach(function (input) {
+        total += parseFloat(input.value) || 0;
+      });
+      return total;
+    }
+
+    function updateSubtotals() {
+      const goodsTotal = sumContainer("goodsItemsContainer");
+      const monthlyTotal = sumContainer("monthlyItemsContainer");
+      document.getElementById("goodsSubtotal").textContent = goodsTotal.toFixed(2);
+      document.getElementById("monthlySubtotal").textContent = monthlyTotal.toFixed(2);
+    }
+
+    function loadSavedState() {
+      const savedTheme = localStorage.getItem("selectedTheme") || "light";
+      const themeButtons = document.querySelectorAll(".theme-btn");
+      const themeIndexMap = { light: 0, emerald: 1, dark: 2 };
+      setTheme(savedTheme, themeButtons[themeIndexMap[savedTheme] || 0]);
+
+      const savedCurrencies = JSON.parse(localStorage.getItem("customCurrencies") || "[]");
+      const select = document.getElementById("currencySelect");
+
+      savedCurrencies.forEach(function (curr) {
+        const option = document.createElement("option");
+        option.value = curr;
+        option.textContent = curr;
+        select.appendChild(option);
+      });
+
+      const activeCurrency = localStorage.getItem("activeCurrency");
+      if (activeCurrency) {
+        select.value = activeCurrency;
+      }
+
+      addCostRow("goodsItemsContainer", "شراء البضاعة", "");
+      addCostRow("monthlyItemsContainer", "كهرباء", "");
+
+      updateCurrencyLabels();
+      renderHistory();
+    }
+
+    function onCurrencyChange() {
+      const selected = document.getElementById("currencySelect").value;
+      localStorage.setItem("activeCurrency", selected);
+      updateCurrencyLabels();
+    }
+
+    function updateCurrencyLabels() {
+      const selectedCurrency = document.getElementById("currencySelect").value;
+      document.querySelectorAll(".curr").forEach(function (span) {
+        span.textContent = selectedCurrency;
+      });
+    }
+
+    function addCustomCurrency() {
+      const input = document.getElementById("newCurrencyInput");
+      const newCurrency = input.value.trim();
+      if (newCurrency === "") return;
+
+      const select = document.getElementById("currencySelect");
+      const option = document.createElement("option");
+      option.value = newCurrency;
+      option.textContent = newCurrency;
+      select.appendChild(option);
+
+      const savedCurrencies = JSON.parse(localStorage.getItem("customCurrencies") || "[]");
+      if (!savedCurrencies.includes(newCurrency)) {
+        savedCurrencies.push(newCurrency);
+        localStorage.setItem("customCurrencies", JSON.stringify(savedCurrencies));
+      }
+
+      select.value = newCurrency;
+      input.value = "";
+      onCurrencyChange();
+    }
+
+    function updateChart(totalRevenue, savedGoods, monthlyCost, netProfit, isLoss) {
+      const donut = document.getElementById("donutChart");
+      const legend = document.getElementById("chartLegend");
+      const totalLabel = document.getElementById("chartTotalLabel");
+
+      totalLabel.textContent = totalRevenue.toFixed(0);
+
+      if (isLoss || totalRevenue <= 0) {
+        donut.style.background = "#ef4444";
+        legend.innerHTML =
+          '<div class="legend-item"><span class="legend-left"><span class="dot" style="background:#ef4444;"></span><span>المبيعات لا تغطي التكلفة</span></span><strong>عجز</strong></div>';
+        return;
+      }
+
+      const pGoods = (savedGoods / totalRevenue) * 100;
+      const pMonthly = (monthlyCost / totalRevenue) * 100;
+      const pNet = Math.max(0, 100 - pGoods - pMonthly);
+
+      const stop1 = pGoods;
+      const stop2 = pGoods + pMonthly;
+
+      donut.style.background =
+        "conic-gradient(#3b82f6 0% " + stop1.toFixed(1) + "%, " +
+        "#f59e0b " + stop1.toFixed(1) + "% " + stop2.toFixed(1) + "%, " +
+        "#10b981 " + stop2.toFixed(1) + "% 100%)";
+
+      legend.innerHTML =
+        '<div class="legend-item"><span class="legend-left"><span class="dot" style="background:#3b82f6;"></span><span>ادخار البضاعة</span></span><strong>' + pGoods.toFixed(1) + '%</strong></div>' +
+        '<div class="legend-item"><span class="legend-left"><span class="dot" style="background:#f59e0b;"></span><span>التكلفة الشهرية</span></span><strong>' + pMonthly.toFixed(1) + '%</strong></div>' +
+        '<div class="legend-item"><span class="legend-left"><span class="dot" style="background:#10b981;"></span><span>الصافي لك</span></span><strong>' + pNet.toFixed(1) + '%</strong></div>';
+    }
+
+    function calculate() {
+      const currency = document.getElementById("currencySelect").value;
+      const projectName = document.getElementById("projectName").value.trim() || "مشروع بدون اسم";
+      const goodsCost = sumContainer("goodsItemsContainer");
+      const monthlyCost = sumContainer("monthlyItemsContainer");
+      const qty = Math.max(1, parseFloat(document.getElementById("qty").value) || 1);
+      const margin = parseFloat(document.getElementById("margin").value) || 0;
+      const manualPriceInput = document.getElementById("manualPrice").value;
+      const savePercent = Math.min(100, Math.max(0, parseFloat(document.getElementById("savePercent").value) || 0));
+
+      const totalCost = goodsCost + monthlyCost;
+      const unitCost = totalCost / qty;
+      const suggestedUnitPrice = unitCost + unitCost * (margin / 100);
+
+      const hasManualPrice = manualPriceInput !== "" && parseFloat(manualPriceInput) >= 0;
+      const activeUnitPrice = hasManualPrice ? parseFloat(manualPriceInput) : suggestedUnitPrice;
+
+      const totalRevenue = activeUnitPrice * qty;
+      const totalProfit = totalRevenue - totalCost;
+
+      const resultBox = document.getElementById("resultBox");
+      const statusMessage = document.getElementById("statusMessage");
+
+      let totalSavedForGoods = 0;
+      let finalNetProfit = 0;
+      const isLoss = totalProfit < 0;
+
+      if (isLoss) {
+        resultBox.classList.add("loss");
+        statusMessage.textContent = "تنبيه: هذا السعر لا يغطي التكاليف! العجز المتوقع: " + Math.abs(totalProfit).toFixed(2) + " " + currency;
+        totalSavedForGoods = totalRevenue;
+        finalNetProfit = totalProfit;
+      } else {
+        resultBox.classList.remove("loss");
+        const actualMargin = unitCost > 0 ? ((activeUnitPrice - unitCost) / unitCost) * 100 : 0;
+        if (hasManualPrice) {
+          statusMessage.textContent = "السعر اليدوي يغطي التكاليف ويحقق ربحًا بنسبة " + actualMargin.toFixed(1) + "%";
+        } else {
+          statusMessage.textContent = "تم الحساب باستخدام السعر المقترح (نسبة ربح " + margin + "%)";
+        }
+
+        const extraGoodsSaving = totalProfit * (savePercent / 100);
+        totalSavedForGoods = goodsCost + extraGoodsSaving;
+        finalNetProfit = totalProfit - extraGoodsSaving;
+      }
+
+      document.getElementById("totalCostOut").textContent = totalCost.toFixed(2);
+      document.getElementById("unitCostOut").textContent = unitCost.toFixed(2);
+      document.getElementById("suggestedPriceOut").textContent = suggestedUnitPrice.toFixed(2);
+      document.getElementById("activePriceOut").textContent = activeUnitPrice.toFixed(2);
+      document.getElementById("totalRevenueOut").textContent = totalRevenue.toFixed(2);
+
+      document.getElementById("saveGoodsOut").textContent = totalSavedForGoods.toFixed(2);
+      document.getElementById("monthlyReserveOut").textContent = monthlyCost.toFixed(2);
+      document.getElementById("netProfitOut").textContent = finalNetProfit.toFixed(2);
+      document.getElementById("netProfitDetailOut").textContent = finalNetProfit.toFixed(2);
+
+      updateChart(totalRevenue, totalSavedForGoods, monthlyCost, finalNetProfit, isLoss);
+
+      resultBox.style.display = "block";
+
+      lastCalculation = {
+        id: Date.now(),
+        date: new Date().toLocaleDateString("ar-EG"),
+        name: projectName,
+        totalCost: totalCost.toFixed(2),
+        qty: qty,
+        unitPrice: activeUnitPrice.toFixed(2),
+        savedGoods: totalSavedForGoods.toFixed(2),
+        netProfit: finalNetProfit.toFixed(2),
+        currency: currency
+      };
+    }
+
+    function saveToHistory() {
+      if (!lastCalculation) return;
+      const history = JSON.parse(localStorage.getItem("calcHistory") || "[]");
+      history.unshift(lastCalculation);
+      localStorage.setItem("calcHistory", JSON.stringify(history));
+      renderHistory();
+    }
+
+    function deleteHistoryItem(id) {
+      const history = JSON.parse(localStorage.getItem("calcHistory") || "[]");
+      const updated = history.filter(function (item) {
+        return item.id !== id;
+      });
+      localStorage.setItem("calcHistory", JSON.stringify(updated));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const container = document.getElementById("historyList");
+      const summaryBox = document.getElementById("historySummary");
+      const exportBtn = document.getElementById("exportBtn");
+      const history = JSON.parse(localStorage.getItem("calcHistory") || "[]");
+
+      if (history.length === 0) {
+        container.innerHTML = '<p class="empty-msg">لا توجد حسابات محفوظة بعد.</p>';
+        summaryBox.style.display = "none";
+        exportBtn.style.display = "none";
+        return;
+      }
+
+      const totalsByCurrency = {};
+      history.forEach(function (item) {
+        const curr = item.currency || "";
+        totalsByCurrency[curr] = (totalsByCurrency[curr] || 0) + parseFloat(item.netProfit || 0);
+      });
+
+      const summaryParts = Object.keys(totalsByCurrency).map(function (curr) {
+        return totalsByCurrency[curr].toFixed(2) + " " + curr;
+      });
+      summaryBox.innerHTML = "<strong>إجمالي الصافي المحفوظ:</strong> " + summaryParts.join(" | ");
+      summaryBox.style.display = "block";
+      exportBtn.style.display = "block";
+
+      container.innerHTML = "";
+      history.forEach(function (item) {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        div.innerHTML =
+          '<div><strong>' + item.name + '</strong><br>' +
+          'القطع: ' + item.qty + ' | السعر: ' + item.unitPrice + ' ' + item.currency +
+          ' | الصافي: ' + item.netProfit + ' ' + item.currency + '</div>' +
+          '<button type="button" class="remove-btn" onclick="deleteHistoryItem(' + item.id + ')">حذف</button>';
+        container.appendChild(div);
+      });
+    }
+
+    function exportHistoryCSV() {
+      const history = JSON.parse(localStorage.getItem("calcHistory") || "[]");
+      if (history.length === 0) return;
+
+      const headers = ["التاريخ", "اسم المشروع", "إجمالي التكاليف", "عدد القطع", "سعر القطعة", "المدخر للبضاعة", "الصافي النهائي", "العملة"];
+      const rows = history.map(function (item) {
+        return [
+          item.date || "",
+          '"' + String(item.name || "").replace(/"/g, '""') + '"',
+          item.totalCost || "",
+          item.qty || "",
+          item.unitPrice || "",
+          item.savedGoods || "",
+          item.netProfit || "",
+          item.currency || ""
+        ].join(",");
+      });
+
+      const csvContent = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "سجل_حسابات_المشروع.csv";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function printReport() {
+      window.print();
+    }
+
+    loadSavedState();
+  </script>
+</body>
+</html>
+```
