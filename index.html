@@ -32,6 +32,9 @@
       --loss-bg: #fef2f2;
       --loss-border: #fca5a5;
       --loss-text: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
       --kpi-bg: rgba(255, 255, 255, 0.85);
       --shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
     }
@@ -56,6 +59,9 @@
       --loss-bg: #7f1d1d;
       --loss-border: #ef4444;
       --loss-text: #fee2e2;
+      --warn-bg: #78350f;
+      --warn-border: #f59e0b;
+      --warn-text: #fef3c7;
       --kpi-bg: rgba(15, 23, 42, 0.65);
       --shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
     }
@@ -80,6 +86,9 @@
       --loss-bg: #fef2f2;
       --loss-border: #fca5a5;
       --loss-text: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
       --kpi-bg: rgba(255, 255, 255, 0.9);
       --shadow: 0 12px 32px rgba(6, 78, 59, 0.12);
     }
@@ -139,6 +148,41 @@
       opacity: 0.9;
     }
 
+    .top-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.22);
+      padding: 4px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .mode-tab-btn {
+      flex: 1;
+      background: transparent;
+      color: #ffffff;
+      padding: 8px 10px;
+      font-size: 13px;
+      border-radius: 9px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .mode-tab-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
     .theme-switcher {
       display: inline-flex;
       gap: 6px;
@@ -150,8 +194,8 @@
     .theme-btn {
       background: transparent;
       color: #ffffff;
-      padding: 5px 12px;
-      font-size: 12px;
+      padding: 4px 11px;
+      font-size: 11.5px;
       border-radius: 999px;
       border: none;
       cursor: pointer;
@@ -165,6 +209,14 @@
 
     .card-body {
       padding: 20px 22px 24px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
     }
 
     .section-box {
@@ -188,6 +240,13 @@
       width: 20px;
       height: 20px;
       flex-shrink: 0;
+    }
+
+    .helper-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      line-height: 1.5;
     }
 
     label {
@@ -303,10 +362,11 @@
       background-color: var(--card-bg);
       border: 1px dashed var(--border);
       border-radius: 8px;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-main);
       display: flex;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .main-btn {
@@ -388,6 +448,17 @@
       margin-bottom: 12px;
       background-color: var(--kpi-bg);
       text-align: center;
+    }
+
+    .warn-badge {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      display: none;
     }
 
     .kpi-grid {
@@ -559,6 +630,7 @@
       button,
       .quick-tags,
       .theme-switcher,
+      .mode-tabs,
       .header-icon,
       .no-print {
         display: none !important;
@@ -581,12 +653,20 @@
           <path d="M18 9l-5 5-4-4-3 3"/>
         </svg>
       </div>
-      <h2>حاسبة تكاليف وأرباح المشروع</h2>
-      <p>احسب سعرك بدقة، ووزّع مبيعاتك بذكاء</p>
-      <div class="theme-switcher no-print">
-        <button type="button" class="theme-btn active" onclick="setTheme('light', this)">عصري</button>
-        <button type="button" class="theme-btn" onclick="setTheme('emerald', this)">تجاري أخضر</button>
-        <button type="button" class="theme-btn" onclick="setTheme('dark', this)">داكن فاخر</button>
+      <h2>حاسبة مشروعي ودخلي</h2>
+      <p>أدر تكاليف مشروعك، ونظّم دخلك الشخصي بذكاء</p>
+
+      <div class="top-controls no-print">
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab-btn active" onclick="switchTab('projectTab', this)">حاسبة المشروع</button>
+          <button type="button" class="mode-tab-btn" onclick="switchTab('personalTab', this)">إدارة دخلي الخاص</button>
+        </div>
+
+        <div class="theme-switcher">
+          <button type="button" class="theme-btn active" onclick="setTheme('light', this)">عصري</button>
+          <button type="button" class="theme-btn" onclick="setTheme('emerald', this)">تجاري أخضر</button>
+          <button type="button" class="theme-btn" onclick="setTheme('dark', this)">داكن فاخر</button>
+        </div>
       </div>
     </div>
 
@@ -610,128 +690,276 @@
         </div>
       </div>
 
-      <div class="section-box">
-        <h3>
-          <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-          1. تفاصيل تكلفة البضاعة / الدفعة
-        </h3>
-        <div id="goodsItemsContainer"></div>
-        <div class="quick-tags">
-          <button type="button" class="tag-btn" onclick="addCostRow('goodsItemsContainer', 'شراء البضاعة', '')">+ بضاعة</button>
-          <button type="button" class="tag-btn" onclick="addCostRow('goodsItemsContainer', 'شحن وتوصيل', '')">+ شحن</button>
-          <button type="button" class="tag-btn" onclick="addCostRow('goodsItemsContainer', 'تغليف وعلب', '')">+ تغليف</button>
-          <button type="button" class="tag-btn" onclick="addCostRow('goodsItemsContainer', 'مواد خام', '')">+ خامات</button>
-          <button type="button" class="tag-btn" onclick="addCostRow('goodsItemsContainer', '', '')">+ بند آخر</button>
-        </div>
-        <div class="subtotal-box">
-          <span>مجموع تكلفة البضاعة:</span>
-          <strong><span id="goodsSubtotal">0.00</span> <span class="curr">ر.س</span></strong>
-        </div>
-      </div>
-
-      <div class="section-box">
-        <h3>
-          <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          2. التكاليف الشهرية والتشغيلية
-        </h3>
-        <div id="monthlyItemsContainer"></div>
-        <div class="quick-tags">
-          <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', 'كهرباء', '')">+ كهرباء</button>
-          <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', 'غاز', '')">+ غاز</button>
-          <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', 'إيجار', '')">+ إيجار</button>
-          <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', 'ماء', '')">+ ماء</button>
-          <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', 'إنترنت / تسويق', '')">+ تسويق/نت</button>
-          <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', '', '')">+ بند آخر</button>
-        </div>
-        <div class="subtotal-box">
-          <span>مجموع التكاليف الشهرية:</span>
-          <strong><span id="monthlySubtotal">0.00</span> <span class="curr">ر.س</span></strong>
-        </div>
-      </div>
-
-      <div class="section-box">
-        <h3>
-          <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
-          3. التسعير وإدارة المبيعات
-        </h3>
-        <label for="projectName">اسم المنتج أو المشروع (اختياري للحفظ):</label>
-        <input type="text" id="projectName" placeholder="مثال: مخبوزات منزلية / دفعة عطور" />
-
-        <label for="qty">عدد القطع:</label>
-        <input type="number" id="qty" placeholder="مثال: 20" min="1" value="1" />
-
-        <label for="margin">نسبة الربح المطلوبة (%):</label>
-        <input type="number" id="margin" placeholder="مثال: 20" min="0" />
-
-        <label for="manualPrice">سعر بيع يدوي للقطعة - اختياري (<span class="curr">ر.س</span>):</label>
-        <input type="number" id="manualPrice" placeholder="اتركه فارغًا لاستخدام السعر المقترح" min="0" />
-
-        <label for="savePercent">نسبة الادخار لتنمية البضاعة من الربح (%):</label>
-        <input type="number" id="savePercent" placeholder="مثال: 20" min="0" max="100" value="20" />
-      </div>
-
-      <button class="main-btn" onclick="calculate()">احسب السعر وتوزيع المبيعات</button>
-
-      <div class="result" id="resultBox">
-        <div class="status-badge" id="statusMessage"></div>
-
-        <div class="kpi-grid">
-          <div class="kpi-box">
-            <div class="kpi-label">سعر البيع المعتمد للقطعة</div>
-            <div class="kpi-value"><span id="activePriceOut">0</span> <span class="curr">ر.س</span></div>
+      <!-- تبويب 1: حاسبة المشروع -->
+      <div id="projectTab" class="tab-panel active">
+        <div class="section-box">
+          <h3>
+            <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            1. تفاصيل تكلفة البضاعة / المواد المشتراة
+          </h3>
+          <div id="goodsItemsContainer"></div>
+          <div class="quick-tags">
+            <button type="button" class="tag-btn" onclick="addCostRow('goodsItemsContainer', 'شراء البضاعة', '')">+ بضاعة</button>
+            <button type="button" class="tag-btn" onclick="addCostRow('goodsItemsContainer', 'شحن وتوصيل', '')">+ شحن</button>
+            <button type="button" class="tag-btn" onclick="addCostRow('goodsItemsContainer', 'تغليف وعلب', '')">+ تغليف</button>
+            <button type="button" class="tag-btn" onclick="addCostRow('goodsItemsContainer', 'مواد خام', '')">+ خامات</button>
+            <button type="button" class="tag-btn" onclick="addCostRow('goodsItemsContainer', '', '')">+ بند آخر</button>
           </div>
-          <div class="kpi-box">
-            <div class="kpi-label">الصافي النهائي لك</div>
-            <div class="kpi-value"><span id="netProfitOut">0</span> <span class="curr">ر.س</span></div>
+          <div class="subtotal-box">
+            <span>مجموع المواد المشتراة:</span>
+            <strong><span id="goodsSubtotal">0.00</span> <span class="curr">ر.س</span></strong>
           </div>
         </div>
 
-        <div class="chart-card" id="chartCard">
-          <div class="donut-chart" id="donutChart">
-            <div class="donut-hole">
-              <span>المبيعات</span>
-              <span id="chartTotalLabel">0</span>
+        <div class="section-box">
+          <h3>
+            <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            2. التكاليف الشهرية والتشغيلية
+          </h3>
+          <div id="monthlyItemsContainer"></div>
+          <div class="quick-tags">
+            <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', 'كهرباء', '')">+ كهرباء</button>
+            <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', 'غاز', '')">+ غاز</button>
+            <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', 'إيجار', '')">+ إيجار</button>
+            <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', 'ماء', '')">+ ماء</button>
+            <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', 'إنترنت / تسويق', '')">+ تسويق/نت</button>
+            <button type="button" class="tag-btn" onclick="addCostRow('monthlyItemsContainer', '', '')">+ بند آخر</button>
+          </div>
+          <div class="subtotal-box">
+            <span>مجموع التكاليف الشهرية:</span>
+            <strong><span id="monthlySubtotal">0.00</span> <span class="curr">ر.س</span></strong>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>
+            <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+            3. الباقي من المواد والمصاريف (الاستهلاك الفعلي)
+          </h3>
+          <p class="helper-note">إذا بقي جزء من المواد أو المصاريف الشهرية ولم يُستهلك في هذه القطع، أدخل قيمته هنا ليُخصم من تكلفة التسعير.</p>
+
+          <label for="remainingGoods">قيمة المواد المتبقية من البضاعة (<span class="curr">ر.س</span>):</label>
+          <input type="number" id="remainingGoods" placeholder="مثال: 300 (اتركه 0 إن استُهلكت كلها)" min="0" value="0" oninput="updateSubtotals()" />
+
+          <label for="remainingMonthly">المتبقي غير المستهلك من المصاريف الشهرية (<span class="curr">ر.س</span>):</label>
+          <input type="number" id="remainingMonthly" placeholder="مثال: 400 (لباقي الشهر)" min="0" value="0" oninput="updateSubtotals()" />
+
+          <div class="subtotal-box">
+            <span>المستهلك فعليًا من البضاعة:</span>
+            <strong><span id="consumedGoodsOut">0.00</span> <span class="curr">ر.س</span></strong>
+          </div>
+          <div class="subtotal-box">
+            <span>المستهلك فعليًا من المصاريف الشهرية:</span>
+            <strong><span id="consumedMonthlyOut">0.00</span> <span class="curr">ر.س</span></strong>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>
+            <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+            4. التسعير وإدارة المبيعات
+          </h3>
+          <label for="projectName">اسم المنتج أو المشروع (اختياري للحفظ):</label>
+          <input type="text" id="projectName" placeholder="مثال: مخبوزات منزلية / دفعة عطور" />
+
+          <label for="qty">عدد القطع المنتجة:</label>
+          <input type="number" id="qty" placeholder="مثال: 20" min="1" value="1" />
+
+          <label for="margin">نسبة الربح المطلوبة (%):</label>
+          <input type="number" id="margin" placeholder="مثال: 20" min="0" />
+
+          <label for="manualPrice">سعر بيع يدوي للقطعة - اختياري (<span class="curr">ر.س</span>):</label>
+          <input type="number" id="manualPrice" placeholder="اتركه فارغًا لاستخدام السعر المقترح" min="0" />
+
+          <label for="savePercent">نسبة الادخار لتنمية البضاعة من الربح (%):</label>
+          <input type="number" id="savePercent" placeholder="مثال: 20" min="0" max="100" value="20" />
+        </div>
+
+        <button class="main-btn" onclick="calculate()">احسب السعر وتوزيع المبيعات</button>
+
+        <div class="result" id="resultBox">
+          <div class="status-badge" id="statusMessage"></div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">سعر البيع المعتمد للقطعة</div>
+              <div class="kpi-value"><span id="activePriceOut">0</span> <span class="curr">ر.س</span></div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">الصافي النهائي لك</div>
+              <div class="kpi-value"><span id="netProfitOut">0</span> <span class="curr">ر.س</span></div>
             </div>
           </div>
-          <div class="chart-legend" id="chartLegend"></div>
+
+          <div class="chart-card" id="chartCard">
+            <div class="donut-chart" id="donutChart">
+              <div class="donut-hole">
+                <span>المبيعات</span>
+                <span id="chartTotalLabel">0</span>
+              </div>
+            </div>
+            <div class="chart-legend" id="chartLegend"></div>
+          </div>
+
+          <p>التكلفة الفعلية المستهلكة للدفعة: <strong id="totalCostOut">0</strong> <span class="curr">ر.س</span></p>
+          <p>قيمة المواد والمصاريف المتبقية (للمرات القادمة): <strong id="totalRemainingOut">0</strong> <span class="curr">ر.س</span></p>
+          <p>تكلفة القطعة الواحدة (حسب الاستهلاك الفعلي): <strong id="unitCostOut">0</strong> <span class="curr">ر.س</span></p>
+          <p>السعر المقترح حسب النسبة: <strong id="suggestedPriceOut">0</strong> <span class="curr">ر.س</span></p>
+          <p>إجمالي المبيعات المتوقع: <strong id="totalRevenueOut">0</strong> <span class="curr">ر.س</span></p>
+
+          <div class="post-sale">
+            <p><strong>توزيع المبلغ بعد البيع:</strong></p>
+            <p>المبلغ المدّخر للبضاعة (المستهلك + التطوير): <strong id="saveGoodsOut">0</strong> <span class="curr">ر.س</span></p>
+            <p>مخصص التكلفة الشهرية المستهلكة: <strong id="monthlyReserveOut">0</strong> <span class="curr">ر.س</span></p>
+            <p>المبلغ الصافي لك (بعد خصم البضاعة والمصاريف): <strong id="netProfitDetailOut">0</strong> <span class="curr">ر.س</span></p>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="save-btn" onclick="saveToHistory()">حفظ في السجل</button>
+            <button type="button" class="print-btn" onclick="printReport()">طباعة / حفظ PDF</button>
+          </div>
         </div>
 
-        <p>إجمالي التكاليف (بضاعة + شهرية): <strong id="totalCostOut">0</strong> <span class="curr">ر.س</span></p>
-        <p>تكلفة القطعة الواحدة: <strong id="unitCostOut">0</strong> <span class="curr">ر.س</span></p>
-        <p>السعر المقترح حسب النسبة: <strong id="suggestedPriceOut">0</strong> <span class="curr">ر.س</span></p>
-        <p>إجمالي المبيعات المتوقع: <strong id="totalRevenueOut">0</strong> <span class="curr">ر.س</span></p>
-
-        <div class="post-sale">
-          <p><strong>توزيع المبلغ بعد البيع:</strong></p>
-          <p>المبلغ المدّخر للبضاعة: <strong id="saveGoodsOut">0</strong> <span class="curr">ر.س</span></p>
-          <p>مخصص التكلفة الشهرية: <strong id="monthlyReserveOut">0</strong> <span class="curr">ر.س</span></p>
-          <p>المبلغ الصافي لك (بعد خصم البضاعة والمصاريف): <strong id="netProfitDetailOut">0</strong> <span class="curr">ر.س</span></p>
-        </div>
-
-        <div class="action-row">
-          <button type="button" class="save-btn" onclick="saveToHistory()">حفظ في السجل</button>
-          <button type="button" class="print-btn" onclick="printReport()">طباعة / حفظ PDF</button>
+        <div class="section-box" style="margin-top: 16px; margin-bottom: 0;">
+          <h3>
+            <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            5. سجل حسابات المشروع
+          </h3>
+          <div id="historySummary" class="history-summary"></div>
+          <div id="historyList" class="history-list">
+            <p class="empty-msg">لا توجد حسابات محفوظة بعد.</p>
+          </div>
+          <button type="button" id="exportBtn" class="export-btn" onclick="exportHistoryCSV()" style="display: none;">
+            تصدير السجل إلى Excel / CSV
+          </button>
         </div>
       </div>
 
-      <div class="section-box" style="margin-top: 16px; margin-bottom: 0;">
-        <h3>
-          <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          4. سجل الحسابات المحفوظة
-        </h3>
-        <div id="historySummary" class="history-summary"></div>
-        <div id="historyList" class="history-list">
-          <p class="empty-msg">لا توجد حسابات محفوظة بعد.</p>
+      <!-- تبويب 2: إدارة دخلي الخاص (منفصل تمامًا) -->
+      <div id="personalTab" class="tab-panel">
+        <div class="section-box">
+          <h3>
+            <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+            1. دخلك المستلم
+          </h3>
+          <label for="personalIncome">المبلغ الذي حصلت عليه (<span class="curr">ر.س</span>):</label>
+          <input type="number" id="personalIncome" placeholder="مثال: 5000" min="0" oninput="updateSubtotals()" />
         </div>
-        <button type="button" id="exportBtn" class="export-btn" onclick="exportHistoryCSV()" style="display: none;">
-          تصدير السجل إلى Excel / CSV
-        </button>
+
+        <div class="section-box">
+          <h3>
+            <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            2. الالتزامات الشهرية والثابتة
+          </h3>
+          <label for="commitTargetPercent">النسبة التي تريد تخصيصها للالتزامات من دخلك (%):</label>
+          <input type="number" id="commitTargetPercent" placeholder="مثال: 40" min="0" max="100" value="40" oninput="updateSubtotals()" />
+
+          <div class="subtotal-box" style="margin-bottom: 10px;">
+            <span>السقف المقترح للالتزامات حسب النسبة:</span>
+            <strong><span id="commitBudgetOut">0.00</span> <span class="curr">ر.س</span></strong>
+          </div>
+
+          <label>تفاصيل التزاماتك الفعلية (اختر أو أضف):</label>
+          <div id="commitmentsContainer"></div>
+          <div class="quick-tags">
+            <button type="button" class="tag-btn" onclick="addCostRow('commitmentsContainer', 'إيجار منزل', '')">+ إيجار منزل</button>
+            <button type="button" class="tag-btn" onclick="addCostRow('commitmentsContainer', 'شحن رصيد / نت', '')">+ شحن رصيد</button>
+            <button type="button" class="tag-btn" onclick="addCostRow('commitmentsContainer', 'فواتير كهرباء وماء', '')">+ فواتير</button>
+            <button type="button" class="tag-btn" onclick="addCostRow('commitmentsContainer', 'قسط / التزام عائلي', '')">+ قسط</button>
+            <button type="button" class="tag-btn" onclick="addCostRow('commitmentsContainer', '', '')">+ التزام آخر</button>
+          </div>
+          <div class="subtotal-box">
+            <span>إجمالي التزاماتك الفعلية:</span>
+            <strong><span id="commitmentsSubtotal">0.00</span> <span class="curr">ر.س</span></strong>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>
+            <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            3. الاستثمار والادخار لهدفك
+          </h3>
+          <label for="investGoal">هدف الاستثمار أو الادخار:</label>
+          <input type="text" id="investGoal" placeholder="مثال: شراء ذهب، طوارئ، مشروع..." value="شراء ذهب" />
+          <div class="quick-tags">
+            <button type="button" class="tag-btn" onclick="setInvestGoal('شراء ذهب')">شراء ذهب</button>
+            <button type="button" class="tag-btn" onclick="setInvestGoal('صندوق طوارئ')">صندوق طوارئ</button>
+            <button type="button" class="tag-btn" onclick="setInvestGoal('تنمية رأس المال')">تنمية رأس المال</button>
+          </div>
+
+          <label for="investPercent">نسبة الاستثمار من دخلك (%):</label>
+          <input type="number" id="investPercent" placeholder="مثال: 20" min="0" max="100" value="20" />
+        </div>
+
+        <button class="main-btn" onclick="calculatePersonal()">احسب توزيع دخلي الشخصي</button>
+
+        <div class="result" id="personalResultBox">
+          <div class="status-badge" id="personalStatusMessage"></div>
+          <div class="warn-badge" id="commitWarnBadge"></div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">المتبقي لمصروفك الشخصي</div>
+              <div class="kpi-value"><span id="personalPocketOut">0</span> <span class="curr">ر.س</span></div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">نسبة مصروفك الشخصي</div>
+              <div class="kpi-value"><span id="personalPocketPctOut">0</span>%</div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="donut-chart" id="personalDonutChart">
+              <div class="donut-hole">
+                <span>الدخل</span>
+                <span id="personalChartTotal">0</span>
+              </div>
+            </div>
+            <div class="chart-legend" id="personalChartLegend"></div>
+          </div>
+
+          <p>إجمالي دخلك: <strong id="pIncomeOut">0</strong> <span class="curr">ر.س</span></p>
+          <p>الالتزامات الفعلية (<span id="pCommitPctOut">0</span>%): <strong id="pCommitOut">0</strong> <span class="curr">ر.س</span></p>
+          <p>مبلغ الاستثمار لهدف "<strong id="pGoalOut">شراء ذهب</strong>" (<span id="pInvestPctOut">0</span>%): <strong id="pInvestOut">0</strong> <span class="curr">ر.س</span></p>
+          <p><strong>المتبقي لمصروفك الشخصي: <span id="pPocketDetailOut">0</span> <span class="curr">ر.س</span></strong></p>
+
+          <div class="action-row">
+            <button type="button" class="save-btn" onclick="savePersonalHistory()">حفظ في سجل الدخل</button>
+            <button type="button" class="print-btn" onclick="printReport()">طباعة / حفظ PDF</button>
+          </div>
+        </div>
+
+        <div class="section-box" style="margin-top: 16px; margin-bottom: 0;">
+          <h3>
+            <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            4. سجل دخلك الشخصي
+          </h3>
+          <div id="personalHistoryList" class="history-list">
+            <p class="empty-msg">لا توجد سجلات دخل محفوظة بعد.</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
     let lastCalculation = null;
+    let lastPersonalCalc = null;
+
+    function switchTab(tabId, btnElement) {
+      document.querySelectorAll(".tab-panel").forEach(function (panel) {
+        panel.classList.remove("active");
+      });
+      document.getElementById(tabId).classList.add("active");
+
+      document.querySelectorAll(".mode-tab-btn").forEach(function (btn) {
+        btn.classList.remove("active");
+      });
+      if (btnElement) {
+        btnElement.classList.add("active");
+      }
+      localStorage.setItem("activeTab", tabId);
+    }
 
     function setTheme(themeName, btnElement) {
       if (themeName === "light") {
@@ -750,13 +978,17 @@
       localStorage.setItem("selectedTheme", themeName);
     }
 
+    function setInvestGoal(goalText) {
+      document.getElementById("investGoal").value = goalText;
+    }
+
     function addCostRow(containerId, defaultName, defaultAmount) {
       const container = document.getElementById(containerId);
       const row = document.createElement("div");
       row.className = "cost-item-row";
 
       row.innerHTML =
-        '<input type="text" class="item-name" placeholder="اسم البند (مثال: غاز، شحن...)" value="' + defaultName + '" />' +
+        '<input type="text" class="item-name" placeholder="اسم البند..." value="' + defaultName + '" />' +
         '<input type="number" class="item-amount" placeholder="المبلغ" min="0" value="' + defaultAmount + '" oninput="updateSubtotals()" />' +
         '<button type="button" class="remove-btn" onclick="removeCostRow(this)">حذف</button>';
 
@@ -778,11 +1010,44 @@
       return total;
     }
 
+    function getConsumedAndRemaining() {
+      const boughtGoods = sumContainer("goodsItemsContainer");
+      const paidMonthly = sumContainer("monthlyItemsContainer");
+
+      const remGoodsInput = Math.max(0, parseFloat(document.getElementById("remainingGoods").value) || 0);
+      const remMonthlyInput = Math.max(0, parseFloat(document.getElementById("remainingMonthly").value) || 0);
+
+      const remainingGoods = Math.min(boughtGoods, remGoodsInput);
+      const remainingMonthly = Math.min(paidMonthly, remMonthlyInput);
+
+      const consumedGoods = Math.max(0, boughtGoods - remainingGoods);
+      const consumedMonthly = Math.max(0, paidMonthly - remainingMonthly);
+
+      return {
+        boughtGoods: boughtGoods,
+        paidMonthly: paidMonthly,
+        remainingGoods: remainingGoods,
+        remainingMonthly: remainingMonthly,
+        consumedGoods: consumedGoods,
+        consumedMonthly: consumedMonthly
+      };
+    }
+
     function updateSubtotals() {
-      const goodsTotal = sumContainer("goodsItemsContainer");
-      const monthlyTotal = sumContainer("monthlyItemsContainer");
-      document.getElementById("goodsSubtotal").textContent = goodsTotal.toFixed(2);
-      document.getElementById("monthlySubtotal").textContent = monthlyTotal.toFixed(2);
+      const data = getConsumedAndRemaining();
+      document.getElementById("goodsSubtotal").textContent = data.boughtGoods.toFixed(2);
+      document.getElementById("monthlySubtotal").textContent = data.paidMonthly.toFixed(2);
+      document.getElementById("consumedGoodsOut").textContent = data.consumedGoods.toFixed(2);
+      document.getElementById("consumedMonthlyOut").textContent = data.consumedMonthly.toFixed(2);
+
+      // تحديث إجمالي الالتزامات وسقف الميزانية في تبويب الدخل الشخصي
+      const income = Math.max(0, parseFloat(document.getElementById("personalIncome").value) || 0);
+      const commitTargetPct = Math.min(100, Math.max(0, parseFloat(document.getElementById("commitTargetPercent").value) || 0));
+      const commitBudget = income * (commitTargetPct / 100);
+      const commitmentsTotal = sumContainer("commitmentsContainer");
+
+      document.getElementById("commitBudgetOut").textContent = commitBudget.toFixed(2);
+      document.getElementById("commitmentsSubtotal").textContent = commitmentsTotal.toFixed(2);
     }
 
     function loadSavedState() {
@@ -790,6 +1055,10 @@
       const themeButtons = document.querySelectorAll(".theme-btn");
       const themeIndexMap = { light: 0, emerald: 1, dark: 2 };
       setTheme(savedTheme, themeButtons[themeIndexMap[savedTheme] || 0]);
+
+      const savedTab = localStorage.getItem("activeTab") || "projectTab";
+      const tabButtons = document.querySelectorAll(".mode-tab-btn");
+      switchTab(savedTab, savedTab === "personalTab" ? tabButtons[1] : tabButtons[0]);
 
       const savedCurrencies = JSON.parse(localStorage.getItem("customCurrencies") || "[]");
       const select = document.getElementById("currencySelect");
@@ -808,9 +1077,12 @@
 
       addCostRow("goodsItemsContainer", "شراء البضاعة", "");
       addCostRow("monthlyItemsContainer", "كهرباء", "");
+      addCostRow("commitmentsContainer", "إيجار منزل", "");
+      addCostRow("commitmentsContainer", "شحن رصيد / نت", "");
 
       updateCurrencyLabels();
       renderHistory();
+      renderPersonalHistory();
     }
 
     function onCurrencyChange() {
@@ -883,8 +1155,12 @@
     function calculate() {
       const currency = document.getElementById("currencySelect").value;
       const projectName = document.getElementById("projectName").value.trim() || "مشروع بدون اسم";
-      const goodsCost = sumContainer("goodsItemsContainer");
-      const monthlyCost = sumContainer("monthlyItemsContainer");
+      const costData = getConsumedAndRemaining();
+
+      const goodsCost = costData.consumedGoods;
+      const monthlyCost = costData.consumedMonthly;
+      const totalRemaining = costData.remainingGoods + costData.remainingMonthly;
+
       const qty = Math.max(1, parseFloat(document.getElementById("qty").value) || 1);
       const margin = parseFloat(document.getElementById("margin").value) || 0;
       const manualPriceInput = document.getElementById("manualPrice").value;
@@ -909,16 +1185,16 @@
 
       if (isLoss) {
         resultBox.classList.add("loss");
-        statusMessage.textContent = "تنبيه: هذا السعر لا يغطي التكاليف! العجز المتوقع: " + Math.abs(totalProfit).toFixed(2) + " " + currency;
+        statusMessage.textContent = "تنبيه: هذا السعر لا يغطي التكلفة الفعلية! العجز المتوقع: " + Math.abs(totalProfit).toFixed(2) + " " + currency;
         totalSavedForGoods = totalRevenue;
         finalNetProfit = totalProfit;
       } else {
         resultBox.classList.remove("loss");
         const actualMargin = unitCost > 0 ? ((activeUnitPrice - unitCost) / unitCost) * 100 : 0;
         if (hasManualPrice) {
-          statusMessage.textContent = "السعر اليدوي يغطي التكاليف ويحقق ربحًا بنسبة " + actualMargin.toFixed(1) + "%";
+          statusMessage.textContent = "السعر اليدوي يغطي التكلفة الفعلية ويحقق ربحًا بنسبة " + actualMargin.toFixed(1) + "%";
         } else {
-          statusMessage.textContent = "تم الحساب باستخدام السعر المقترح (نسبة ربح " + margin + "%)";
+          statusMessage.textContent = "تم الحساب على الاستهلاك الفعلي (نسبة ربح " + margin + "%)";
         }
 
         const extraGoodsSaving = totalProfit * (savePercent / 100);
@@ -927,6 +1203,7 @@
       }
 
       document.getElementById("totalCostOut").textContent = totalCost.toFixed(2);
+      document.getElementById("totalRemainingOut").textContent = totalRemaining.toFixed(2);
       document.getElementById("unitCostOut").textContent = unitCost.toFixed(2);
       document.getElementById("suggestedPriceOut").textContent = suggestedUnitPrice.toFixed(2);
       document.getElementById("activePriceOut").textContent = activeUnitPrice.toFixed(2);
@@ -950,6 +1227,88 @@
         unitPrice: activeUnitPrice.toFixed(2),
         savedGoods: totalSavedForGoods.toFixed(2),
         netProfit: finalNetProfit.toFixed(2),
+        currency: currency
+      };
+    }
+
+    function calculatePersonal() {
+      const currency = document.getElementById("currencySelect").value;
+      const income = Math.max(0, parseFloat(document.getElementById("personalIncome").value) || 0);
+      const commitTargetPct = Math.min(100, Math.max(0, parseFloat(document.getElementById("commitTargetPercent").value) || 0));
+      const commitBudget = income * (commitTargetPct / 100);
+      const actualCommitments = sumContainer("commitmentsContainer");
+
+      const investGoal = document.getElementById("investGoal").value.trim() || "استثمار / ادخار";
+      const investPct = Math.min(100, Math.max(0, parseFloat(document.getElementById("investPercent").value) || 0));
+      const investAmount = income * (investPct / 100);
+
+      const pocketMoney = income - actualCommitments - investAmount;
+      const actualCommitPct = income > 0 ? (actualCommitments / income) * 100 : 0;
+      const pocketPct = income > 0 ? (pocketMoney / income) * 100 : 0;
+
+      const resultBox = document.getElementById("personalResultBox");
+      const statusMsg = document.getElementById("personalStatusMessage");
+      const warnBadge = document.getElementById("commitWarnBadge");
+
+      if (actualCommitments > commitBudget && income > 0) {
+        warnBadge.style.display = "block";
+        warnBadge.textContent = "ملاحظة: التزاماتك الفعلية (" + actualCommitments.toFixed(2) + ") تجاوزت السقف الذي حددته (" + commitBudget.toFixed(2) + " " + currency + ").";
+      } else {
+        warnBadge.style.display = "none";
+      }
+
+      const isDeficit = pocketMoney < 0;
+      if (isDeficit) {
+        resultBox.classList.add("loss");
+        statusMsg.textContent = "تنبيه: الالتزامات والاستثمار يتجاوزان الدخل بعجز قدره " + Math.abs(pocketMoney).toFixed(2) + " " + currency;
+      } else {
+        resultBox.classList.remove("loss");
+        statusMsg.textContent = "تم توزيع دخلك بنجاح وتبقى لك " + pocketPct.toFixed(1) + "% لمصروفك الشخصي";
+      }
+
+      document.getElementById("personalPocketOut").textContent = pocketMoney.toFixed(2);
+      document.getElementById("personalPocketPctOut").textContent = pocketPct.toFixed(1);
+      document.getElementById("pIncomeOut").textContent = income.toFixed(2);
+      document.getElementById("pCommitPctOut").textContent = actualCommitPct.toFixed(1);
+      document.getElementById("pCommitOut").textContent = actualCommitments.toFixed(2);
+      document.getElementById("pGoalOut").textContent = investGoal;
+      document.getElementById("pInvestPctOut").textContent = investPct.toFixed(1);
+      document.getElementById("pInvestOut").textContent = investAmount.toFixed(2);
+      document.getElementById("pPocketDetailOut").textContent = pocketMoney.toFixed(2);
+
+      // تحديث الرسم الدائري للدخل الشخصي
+      const donut = document.getElementById("personalDonutChart");
+      const legend = document.getElementById("personalChartLegend");
+      document.getElementById("personalChartTotal").textContent = income.toFixed(0);
+
+      if (isDeficit || income <= 0) {
+        donut.style.background = "#ef4444";
+        legend.innerHTML =
+          '<div class="legend-item"><span class="legend-left"><span class="dot" style="background:#ef4444;"></span><span>المصاريف تتجاوز الدخل</span></span><strong>عجز</strong></div>';
+      } else {
+        const stop1 = actualCommitPct;
+        const stop2 = Math.min(100, actualCommitPct + investPct);
+        donut.style.background =
+          "conic-gradient(#3b82f6 0% " + stop1.toFixed(1) + "%, " +
+          "#f59e0b " + stop1.toFixed(1) + "% " + stop2.toFixed(1) + "%, " +
+          "#10b981 " + stop2.toFixed(1) + "% 100%)";
+
+        legend.innerHTML =
+          '<div class="legend-item"><span class="legend-left"><span class="dot" style="background:#3b82f6;"></span><span>الالتزامات</span></span><strong>' + actualCommitPct.toFixed(1) + '%</strong></div>' +
+          '<div class="legend-item"><span class="legend-left"><span class="dot" style="background:#f59e0b;"></span><span>' + investGoal + '</span></span><strong>' + investPct.toFixed(1) + '%</strong></div>' +
+          '<div class="legend-item"><span class="legend-left"><span class="dot" style="background:#10b981;"></span><span>مصروفك الشخصي</span></span><strong>' + pocketPct.toFixed(1) + '%</strong></div>';
+      }
+
+      resultBox.style.display = "block";
+
+      lastPersonalCalc = {
+        id: Date.now(),
+        date: new Date().toLocaleDateString("ar-EG"),
+        income: income.toFixed(2),
+        commitments: actualCommitments.toFixed(2),
+        investGoal: investGoal,
+        investAmount: investAmount.toFixed(2),
+        pocketMoney: pocketMoney.toFixed(2),
         currency: currency
       };
     }
@@ -1006,6 +1365,45 @@
           'القطع: ' + item.qty + ' | السعر: ' + item.unitPrice + ' ' + item.currency +
           ' | الصافي: ' + item.netProfit + ' ' + item.currency + '</div>' +
           '<button type="button" class="remove-btn" onclick="deleteHistoryItem(' + item.id + ')">حذف</button>';
+        container.appendChild(div);
+      });
+    }
+
+    function savePersonalHistory() {
+      if (!lastPersonalCalc) return;
+      const history = JSON.parse(localStorage.getItem("personalHistory") || "[]");
+      history.unshift(lastPersonalCalc);
+      localStorage.setItem("personalHistory", JSON.stringify(history));
+      renderPersonalHistory();
+    }
+
+    function deletePersonalHistory(id) {
+      const history = JSON.parse(localStorage.getItem("personalHistory") || "[]");
+      const updated = history.filter(function (item) {
+        return item.id !== id;
+      });
+      localStorage.setItem("personalHistory", JSON.stringify(updated));
+      renderPersonalHistory();
+    }
+
+    function renderPersonalHistory() {
+      const container = document.getElementById("personalHistoryList");
+      const history = JSON.parse(localStorage.getItem("personalHistory") || "[]");
+
+      if (history.length === 0) {
+        container.innerHTML = '<p class="empty-msg">لا توجد سجلات دخل محفوظة بعد.</p>';
+        return;
+      }
+
+      container.innerHTML = "";
+      history.forEach(function (item) {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        div.innerHTML =
+          '<div><strong>دخل: ' + item.income + ' ' + item.currency + '</strong> (' + item.date + ')<br>' +
+          'الالتزامات: ' + item.commitments + ' | ' + item.investGoal + ': ' + item.investAmount +
+          ' | مصروفك: ' + item.pocketMoney + ' ' + item.currency + '</div>' +
+          '<button type="button" class="remove-btn" onclick="deletePersonalHistory(' + item.id + ')">حذف</button>';
         container.appendChild(div);
       });
     }
